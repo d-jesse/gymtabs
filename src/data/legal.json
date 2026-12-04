@@ -1,0 +1,132 @@
+{
+  "updated": "December 3, 2026",
+  "privacy": {
+    "title": "Privacy Policy",
+    "sections": [
+      {
+        "heading": "The short version",
+        "body": [
+          "{app} is a workout log. We collect only what is needed to save your workouts and, if you choose to create an account, to sync them between your devices. We do not sell your data, we do not show ads, and we do not use third-party analytics or tracking."
+        ]
+      },
+      {
+        "heading": "Using {app} without an account",
+        "body": [
+          "You can use every tracking feature without creating an account. In that case your gyms, templates, custom exercises and workout history are stored only on your device and never leave it."
+        ]
+      },
+      {
+        "heading": "Information we collect when you create an account",
+        "body": [
+          "Account information: your email address, or the identifier and email address (which may be a private relay address) provided by Sign in with Apple. Passwords are stored only as a salted hash by our authentication provider; we cannot read them.",
+          "Workout data you enter: gym names and equipment, workout templates, custom exercises, and logged workouts (exercises, sets, reps, weights, dates and durations).",
+          "Technical data: our hosting provider processes IP addresses and request metadata as needed to operate and secure the service. We do not use this to build a profile of you."
+        ]
+      },
+      {
+        "heading": "How we use information",
+        "body": [
+          "To authenticate you, to store your workout data, and to sync it across the devices you sign in on. We may email you about your account (for example sign-in codes or password resets). We do not send marketing email."
+        ]
+      },
+      {
+        "heading": "Sharing",
+        "body": [
+          "We do not sell or rent personal information, and we do not share it with advertisers or data brokers. Data is processed on our behalf by Supabase (database hosting and authentication) and, if you use Sign in with Apple, by Apple for authentication. We may disclose information if required by law."
+        ]
+      },
+      {
+        "heading": "Notifications",
+        "body": [
+          "If you allow notifications, {app} schedules rest-timer alerts locally on your device. No notification content is sent to our servers."
+        ]
+      },
+      {
+        "heading": "Retention and deletion",
+        "body": [
+          "We keep your data for as long as your account exists. You can delete your account at any time in the app under Settings > Delete Account. This permanently deletes your account and all workout data stored on our servers. Without an account, you can erase everything with Settings > Erase All Data, or by deleting the app.",
+          "You can export a copy of your data at any time from Settings > Export My Data."
+        ]
+      },
+      {
+        "heading": "Security",
+        "body": [
+          "Data is encrypted in transit using TLS and access to your records is restricted to your account by row-level security in the database. No method of storage or transmission is perfectly secure, but we work to protect your information."
+        ]
+      },
+      {
+        "heading": "Children",
+        "body": [
+          "{app} is not directed to children under 13, and we do not knowingly collect personal information from them. If you believe a child has provided us personal information, contact us and we will delete it."
+        ]
+      },
+      {
+        "heading": "Your rights",
+        "body": [
+          "Depending on where you live, you may have rights to access, correct, export or delete your personal information. You can do all of these in the app, or contact us and we will help."
+        ]
+      },
+      {
+        "heading": "Changes",
+        "body": [
+          "If we make material changes to this policy we will update the date above and, where appropriate, notify you in the app."
+        ]
+      },
+      {
+        "heading": "Contact",
+        "body": ["Questions about privacy? Email {email}."]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of Use",
+    "sections": [
+      {
+        "heading": "Agreement",
+        "body": [
+          "By using {app} you agree to these terms. If you do not agree, please do not use the app."
+        ]
+      },
+      {
+        "heading": "Not medical advice",
+        "body": [
+          "{app} is a tool for recording your own training. It does not provide medical, health or fitness advice, and nothing in the app is a recommendation that any exercise is safe or appropriate for you. Strength training carries a risk of injury. Consult a physician before starting any exercise program, use proper form and equipment, and stop if you feel pain, dizziness or shortness of breath. You exercise at your own risk."
+        ]
+      },
+      {
+        "heading": "Your account",
+        "body": [
+          "You are responsible for keeping your sign-in credentials secure and for activity under your account. You may delete your account at any time in Settings."
+        ]
+      },
+      {
+        "heading": "Your content",
+        "body": [
+          "The workout data you enter remains yours. You grant us permission to store and process it solely to provide the service to you."
+        ]
+      },
+      {
+        "heading": "Acceptable use",
+        "body": [
+          "Do not misuse the service, attempt to access other users' data, interfere with its operation, or use it for anything unlawful."
+        ]
+      },
+      {
+        "heading": "Availability",
+        "body": [
+          "We may change, suspend or discontinue features at any time. We try to keep your data safe, but you are encouraged to export a copy of anything important."
+        ]
+      },
+      {
+        "heading": "Disclaimer and limitation of liability",
+        "body": [
+          "The app is provided \"as is\" without warranties of any kind. To the fullest extent permitted by law, we are not liable for any indirect, incidental or consequential damages, for loss of data, or for any injury arising from your use of the app or from your training."
+        ]
+      },
+      {
+        "heading": "Contact",
+        "body": ["Questions? Email {email}."]
+      }
+    ]
+  }
+}

@@ -1,56 +1,90 @@
-# Welcome to your Expo app 👋
+# GymTabs
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+An iPhone workout tracker with **a tab for every gym you train at**. Each gym has its own
+equipment list and its own workout templates, so your garage setup and your commercial gym
+never get mixed up. Tap a template, tap **Start workout**, and log sets.
 
-## Get started
+Built with Expo (React Native) + TypeScript. Accounts and sync run on Supabase.
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- **Gym tabs** — one tab per gym, each with its own color, equipment and templates.
+- **370+ built-in lifts** across 12 muscle groups, searchable and filterable by muscle and by
+  what the selected gym actually has. Add your own custom exercises.
+- **Templates** — target sets, reps and an optional timed break per exercise. One tap to start.
+- **Live workout logging** — weight × reps per set, pre-filled from the last time you did that
+  lift (preferring the same gym). Add/remove sets and exercises on the fly.
+- **Optional rest timer** between sets, with ±15s, skip, and a notification when the break ends
+  while the phone is locked.
+- **History and stats** — every session, per-exercise history, heaviest set, estimated 1RM.
+- **Accounts** — email + password or Sign in with Apple. Offline-first: everything works without
+  a connection (or without an account at all) and syncs when it can.
+- lb / kg, light / dark mode, data export, in-app account deletion.
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Scan the QR code with the iPhone camera to open it in [Expo Go](https://expo.dev/go). With no
+backend configured the app runs in local-only mode, which is enough to try every tracking
+feature. Sign in with Apple and lock-screen rest alerts need a development or TestFlight build
+(see below).
 
-### Other setup steps
+```bash
+npm test           # unit tests (workout logic, sync merge, exercise library)
+npm run typecheck
+npm run lint
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Turn on accounts and sync
 
-## Learn more
+1. Create a project at [supabase.com](https://supabase.com).
+2. SQL Editor → paste [`supabase/schema.sql`](supabase/schema.sql) → Run.
+3. Authentication → Emails → edit the **Confirm signup** and **Reset password** templates so
+   they show the code instead of a link, e.g. `Your GymTabs code is {{ .Token }}`.
+   (The app verifies 6-digit codes in-app, so no deep links are needed.)
+4. Authentication → Providers → **Apple** → enable, and add the bundle ID
+   `com.djesse.gymtabs` under *Client IDs*.
+5. `cp .env.example .env.local` and fill in the project URL and anon key.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Build and ship
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+No Xcode required — builds run on EAS.
 
-## Join the community
+```bash
+npm i -g eas-cli && eas login
+eas build --profile development --platform ios   # dev build for your own phone
+eas build --profile production --platform ios    # App Store build
+eas submit --platform ios                        # upload to App Store Connect
+```
 
-Join our community of developers creating universal apps.
+Set the two `EXPO_PUBLIC_SUPABASE_*` values as EAS environment variables for the production
+profile. See [`docs/APP_STORE.md`](docs/APP_STORE.md) for the full submission checklist.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Project layout
+
+```
+src/app/            screens (Expo Router)
+  (tabs)/           Workout · History · Exercises · Settings
+  workout.tsx       live workout + rest timer
+  template/[id]     template editor
+  gym.tsx           gym editor
+  auth.tsx          sign in / sign up / reset
+src/store/          zustand store (persisted) and auth
+src/lib/            workout logic, sync engine, rest timer, theme
+src/data/           exercise library, legal text
+supabase/schema.sql database, row-level security, account deletion
+docs/               privacy policy, terms, App Store checklist
+tests/              unit tests
+```
+
+### How sync works
+
+Every gym, template, workout and custom exercise is a row in one `records` table
+(`user_id, id, kind, data jsonb`). The client keeps a `dirty` flag per record, pulls rows
+changed since its last cursor, merges last-write-wins, then pushes its dirty rows. Deletes are
+tombstones so they propagate. Row-level security restricts every row to its owner, and a
+trigger stops a stale device from overwriting a newer edit.
