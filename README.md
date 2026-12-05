@@ -88,3 +88,8 @@ Every gym, template, workout and custom exercise is a row in one `records` table
 changed since its last cursor, merges last-write-wins, then pushes its dirty rows. Deletes are
 tombstones so they propagate. Row-level security restricts every row to its owner, and a
 trigger stops a stale device from overwriting a newer edit.
+
+## License
+
+Copyright © 2026 d-jesse. All rights reserved. The source is published for reference; it is not
+licensed for reuse, redistribution or republication.

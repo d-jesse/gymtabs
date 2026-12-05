@@ -30,7 +30,6 @@ What Apple reviews for, how GymTabs already handles it, and what is still on you
 - [ ] **Support email.** Replace `support@example.com` in `src/lib/config.ts` with an inbox you read, then run `npm run docs`. Apple rejects apps whose support contact doesn't work.
 - [ ] **Supabase.** Follow "Turn on accounts and sync" in the README. Use a paid plan or keep an eye on the free tier — free projects pause after a week of inactivity, and a paused backend during review is a rejection.
 - [ ] **Host the privacy policy.** Simplest: make the repo public (or copy `docs/` to a public repo) and enable GitHub Pages from `/docs`. Put that URL in App Store Connect.
-- [ ] **Delete the unused starter files** (see the note at the bottom of this file).
 
 ### Known gap to close
 - [ ] **Sign in with Apple token revocation.** Apple expects apps that offer Sign in with Apple to revoke the user's Apple token when the account is deleted. `delete_account()` deletes the Supabase user and all data but does not call Apple's revoke endpoint. Reviewers don't always check this, but it is in the rules. Fix: a Supabase Edge Function that calls `https://appleid.apple.com/auth/revoke` with your Sign in with Apple key before deleting the user.
@@ -59,22 +58,3 @@ What Apple reviews for, how GymTabs already handles it, and what is still on you
 - Screenshots that show features the build doesn't have.
 - Mentioning Android or other platforms in the description.
 - A privacy label that doesn't match what the app actually sends.
-
-## Unused starter files
-
-The Expo project template left some example files behind that the app doesn't use. They should
-be removed before release (`src/app/explore.tsx` is reachable as a stray screen via deep link):
-
-```bash
-rm -rf src/app/explore.tsx src/components/themed-text.tsx src/components/themed-view.tsx \
-  src/components/animated-icon.tsx src/components/animated-icon.web.tsx \
-  src/components/animated-icon.module.css src/components/hint-row.tsx \
-  src/components/app-tabs.tsx src/components/app-tabs.web.tsx src/components/web-badge.tsx \
-  src/components/external-link.tsx src/components/ui src/hooks src/constants src/global.css \
-  scripts/reset-project.js assets/expo.icon assets/images/expo-badge.png \
-  assets/images/expo-badge-white.png assets/images/expo-logo.png assets/images/logo-glow.png \
-  assets/images/react-logo.png assets/images/react-logo@2x.png assets/images/react-logo@3x.png \
-  assets/images/tutorial-web.png assets/images/tabIcons
-```
-
-After that, `npm run typecheck` and `npm run lint` are clean.
